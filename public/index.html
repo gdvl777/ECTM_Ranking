@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ranking TT – Demo USATT</title>
+</head>
+<body>
+  <h1>Ranking TT (Demo estilo USATT)</h1>
+
+  <section>
+    <h2>Registro / Login</h2>
+    <input id="name" placeholder="Nombre" />
+    <input id="email" placeholder="Email" />
+    <input id="password" type="password" placeholder="Password" />
+    <button onclick="signup()">Registrarse</button>
+    <button onclick="login()">Login</button>
+    <p id="userInfo"></p>
+  </section>
+
+  <section>
+    <h2>Clubs</h2>
+    <input id="clubName" placeholder="Nombre del club" />
+    <button onclick="createClub()">Crear club</button>
+    <p id="clubInfo"></p>
+  </section>
+
+  <section>
+    <h2>Torneos</h2>
+    <input id="tournamentName" placeholder="Nombre del torneo" />
+    <button onclick="createTournament()">Crear torneo</button>
+    <p id="tournamentInfo"></p>
+  </section>
+
+  <section>
+    <h2>Reportar partido</h2>
+    <input id="playerAId" placeholder="Jugador A Id" />
+    <input id="playerBId" placeholder="Jugador B Id" />
+    <input id="winnerId" placeholder="Winner Id" />
+    <button onclick="reportMatch()">Reportar</button>
+    <p id="matchInfo"></p>
+  </section>
+
+  <section>
+    <h2>Ranking Global</h2>
+    <button onclick="loadRanking()">Ver ranking</button>
+    <pre id="ranking"></pre>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
