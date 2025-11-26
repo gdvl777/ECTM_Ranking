@@ -5,33 +5,61 @@
   <title>Ranking TT – Demo USATT</title>
 </head>
 <body>
-  <h1>Ranking TT (Demo estilo USATT)</h1>
+  <h1>Ranking TT – Demo estilo USATT</h1>
 
-  <section>
-    <h2>Registro / Login</h2>
+  <section style="border:1px solid #ccc; padding:10px; margin-bottom:10px;">
+    <h2>Registro manual</h2>
     <input id="name" placeholder="Nombre" />
     <input id="email" placeholder="Email" />
     <input id="password" type="password" placeholder="Password" />
-    <button onclick="signup()">Registrarse</button>
-    <button onclick="login()">Login</button>
+
+    <div>
+      <label>
+        <input type="radio" name="role" value="PLAYER" checked />
+        Jugador
+      </label>
+      <label>
+        <input type="radio" name="role" value="CLUB_OWNER" />
+        Dueño de club
+      </label>
+    </div>
+
+    <button onclick="signupManual()">Registrarme</button>
+    <button onclick="loginLocal()">Login local</button>
+
     <p id="userInfo"></p>
   </section>
 
-  <section>
-    <h2>Clubs</h2>
-    <input id="clubName" placeholder="Nombre del club" />
-    <button onclick="createClub()">Crear club</button>
-    <p id="clubInfo"></p>
+  <section style="border:1px solid #ccc; padding:10px; margin-bottom:10px;">
+    <h2>Activar cuenta (invitación)</h2>
+    <input id="activationToken" placeholder="Token de activación" />
+    <input id="activationName" placeholder="Nombre (opcional)" />
+    <input id="activationPassword" type="password" placeholder="Nuevo password" />
+    <button onclick="activateAccount()">Activar cuenta</button>
+    <p id="activationInfo"></p>
   </section>
 
-  <section>
-    <h2>Torneos</h2>
+  <section style="border:1px solid #ccc; padding:10px; margin-bottom:10px;">
+    <h2>Club</h2>
+    <input id="clubName" placeholder="Nombre del club" />
+    <button onclick="createClub()">Crear club (como dueño)</button>
+    <p id="clubInfo"></p>
+
+    <h3>Invitar jugador por email</h3>
+    <input id="playerEmail" placeholder="Email del jugador" />
+    <input id="playerName" placeholder="Nombre del jugador (opcional)" />
+    <button onclick="invitePlayer()">Invitar al club</button>
+    <p id="inviteInfo"></p>
+  </section>
+
+  <section style="border:1px solid #ccc; padding:10px; margin-bottom:10px;">
+    <h2>Torneo</h2>
     <input id="tournamentName" placeholder="Nombre del torneo" />
     <button onclick="createTournament()">Crear torneo</button>
     <p id="tournamentInfo"></p>
   </section>
 
-  <section>
+  <section style="border:1px solid #ccc; padding:10px; margin-bottom:10px;">
     <h2>Reportar partido</h2>
     <input id="playerAId" placeholder="Jugador A Id" />
     <input id="playerBId" placeholder="Jugador B Id" />
@@ -40,12 +68,27 @@
     <p id="matchInfo"></p>
   </section>
 
-  <section>
-    <h2>Ranking Global</h2>
+  <section style="border:1px solid #ccc; padding:10px; margin-bottom:10px;">
+    <h2>Confirmar partido</h2>
+    <input id="matchIdConfirm" placeholder="Match Id" />
+    <input id="confirmerId" placeholder="Id del que confirma" />
+    <button onclick="confirmMatch()">Confirmar</button>
+    <p id="confirmInfo"></p>
+  </section>
+
+  <section style="border:1px solid #ccc; padding:10px; margin-bottom:10px;">
+    <h2>Recalcular ratings del torneo actual</h2>
+    <button onclick="recalculateTournament()">Recalcular</button>
+    <pre id="recalcInfo"></pre>
+  </section>
+
+  <section style="border:1px solid #ccc; padding:10px; margin-bottom:10px;">
+    <h2>Ranking global</h2>
     <button onclick="loadRanking()">Ver ranking</button>
     <pre id="ranking"></pre>
   </section>
 
+  <!-- En un futuro: botón real de Google Sign-In que llame a signupWithGoogle() -->
   <script src="app.js"></script>
 </body>
 </html>
